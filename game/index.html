@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora House — Curling Under Northern Lights</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(1200px 700px at 50% -10%, #0b3b4a 0%, #06222e 45%, #03141c 100%);
+    color: #e8f6f8;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden; user-select: none; -webkit-user-select: none;
+  }
+  #stage { position: relative; width: min(1280px, 100vw); aspect-ratio: 16 / 9; }
+  canvas {
+    display: block; width: 100%; height: 100%; border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(140,230,220,.18), 0 0 90px rgba(64,224,196,.12);
+    cursor: crosshair; touch-action: none;
+  }
+  #fallback {
+    position: absolute; inset: 0; display: none; place-items: center; text-align: center;
+    padding: 2rem; font-size: 1.05rem; line-height: 1.55; color: #cfeef2;
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">Aurora House — Curling Under Northern Lights</h1>
+  <canvas id="game" width="1280" height="720" aria-label="Aurora House curling game"></canvas>
+  <div id="fallback">Aurora House needs a browser with canvas and JavaScript enabled.<br>
+  Aim with the mouse, hold to charge power, release to throw, then hold Space to sweep.</div>
+</main>
+<noscript><p style="padding:1rem">Aurora House is a JavaScript curling game; please enable JavaScript.</p></noscript>
+<script>
+  // If the module below cannot load (very old browser), say so instead of showing a blank sheet.
+  window.addEventListener('error', function () {
+    var f = document.getElementById('fallback');
+    if (f && !window.__auroraHouseBooted) f.style.display = 'grid';
+  }, true);
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
